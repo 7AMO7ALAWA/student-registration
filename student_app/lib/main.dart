@@ -181,7 +181,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Future<void> _checkInternet() async {
     var result = await Connectivity().checkConnectivity();
     setState(() {
-      hasInternet = result != ConnectivityResult.none;
+      hasInternet = !result.contains(ConnectivityResult.none);
     });
     if (!hasInternet) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -263,7 +263,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
     Connectivity().onConnectivityChanged.listen((result) {
       setState(() {
-        hasInternet = result != ConnectivityResult.none;
+        hasInternet = !result.contains(ConnectivityResult.none);
       });
       if (!hasInternet) {
         ScaffoldMessenger.of(context).showSnackBar(
