@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>💫 تسجيل الطلاب الجامدين</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #message {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    #message.show {
+      opacity: 1;
+    }
+    #message.success {
+      color: green;
+    }
+    #message.error {
+      color: red;
+    }
+    button {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📘✨ تسجيل الطلاب ✨📘</h1>
+    <form id="studentForm">
+      <input type="text" name="name" placeholder="📝 الاسم بالكامل" required>
+      <input type="text" name="phone" placeholder="📱 رقم الهاتف">
+
+      <select name="trip_type" required>
+        <option value="">🚌 اختر نوع الحجز</option>
+        <option value="ذهاب وعودة">↔️ ذهاب وعودة</option>
+        <option value="ذهاب فقط">➡️ ذهاب فقط</option>
+        <option value="عودة فقط">⬅️ عودة فقط</option>
+      </select>
+
+      <!-- القسم قبل الفرق -->
+      <select name="department" id="department" required>
+        <option value="">🏫 اختر القسم</option>
+        <option value="علوم حاسب">💻 علوم حاسب</option>
+        <option value="نظم معلومات">🗂️ نظم معلومات</option>
+        <option value="اداره اعمال">📊 إدارة أعمال</option>
+        <option value="هندسه">🛠️ هندسة</option>
+      </select>
+
+      <select name="level" id="level" required>
+        <option value="">🎓 اختر الفرقة</option>
+        <option value="الأولى">1️⃣ الفرقة الأولى</option>
+        <option value="الثانية">2️⃣ الفرقة الثانية</option>
+        <option value="الثالثة">3️⃣ الفرقة الثالثة</option>
+        <option value="الرابعة">4️⃣ الفرقة الرابعة</option>
+      </select>
+
+      <button type="submit">🚀 سجلني دلوقتي</button>
+    </form>
+    <p id="message"></p>
+
+    <!-- زرار حول -->
+    <button id="aboutBtn" class="about-btn">ℹ️ حول الموقع</button>
+
+    <!-- قسم حول (مخفي في البداية) -->
+    <div class="about" id="aboutSection">
+      <img src="7AMO.jpg" alt="صورتي">
+      <h2>👨‍💻 Mohamed Hany Halawa</h2>
+      <p>📧 eng.7amo.7alawa.com</p>
+      <p>🐙 github.com/7AMO7ALAWA</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('studentForm');
+    const messageEl = document.getElementById('message');
+
+    // ✅ املى البيانات من localStorage عند فتح الصفحة
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedData = JSON.parse(localStorage.getItem("studentData"));
+      if (savedData) {
+        Object.keys(savedData).forEach(key => {
+          if (form.elements[key]) {
+            form.elements[key].value = savedData[key];
+          }
+        });
+      }
+    });
+
+    // ✅ تسجيل الطلاب
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = Object.fromEntries(new FormData(e.target).entries());
+
+      // حفظ البيانات في localStorage
+      localStorage.setItem("studentData", JSON.stringify(formData));
+
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await res.json();
+
+      if (result.success) {
+        messageEl.textContent = "✅ مبروك يا نجم ✨ تم التسجيل بنجاح 💯🔥";
+        messageEl.className = "success show";
+      } else {
+        messageEl.textContent = "❌ اوووبس 😅 حصل خطأ: " + result.error;
+        messageEl.className = "error show";
+      }
+
+      setTimeout(() => {
+        messageEl.classList.remove("show");
+      }, 2500);
+    });
+
+    // ✅ زرار حول - يظهر ويخفي القسم
+    document.getElementById('aboutBtn').addEventListener('click', () => {
+      const about = document.getElementById('aboutSection');
+      about.classList.toggle('show');
+    });
+
+    // ✅ إضافة "إعدادي" لو القسم = هندسه
+    const departmentSelect = document.getElementById('department');
+    const levelSelect = document.getElementById('level');
+
+    const defaultLevels = [
+      { value: "الأولى", text: "1️⃣ الفرقة الأولى" },
+      { value: "الثانية", text: "2️⃣ الفرقة الثانية" },
+      { value: "الثالثة", text: "3️⃣ الفرقة الثالثة" },
+      { value: "الرابعة", text: "4️⃣ الفرقة الرابعة" }
+    ];
+
+    departmentSelect.addEventListener('change', () => {
+      levelSelect.innerHTML = '<option value="">🎓 اختر الفرقة</option>';
+
+      if (departmentSelect.value === "هندسه") {
+        const prepOption = document.createElement("option");
+        prepOption.value = "إعدادي";
+        prepOption.textContent = "🧑‍🔧 إعدادي (مهندس صغير)";
+        levelSelect.appendChild(prepOption);
+      }
+
+      defaultLevels.forEach(lv => {
+        const opt = document.createElement("option");
+        opt.value = lv.value;
+        opt.textContent = lv.text;
+        levelSelect.appendChild(opt);
+      });
+    });
+  </script>
+</body>
+</html>

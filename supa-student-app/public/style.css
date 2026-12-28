@@ -1,0 +1,178 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Tahoma', sans-serif;
+  background: linear-gradient(135deg, #e0f2ff, #c9ddff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+/* الحاوية العامة */
+.container {
+  background: #fff;
+  padding: 50px;              /* زودت البادينج */
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  width: 550px;               /* أكبر في الديسكتوب */
+  max-width: 100%;            /* يملأ الشاشة في الموبايل */
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.container:hover {
+  transform: scale(1.02);
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 30px;            /* كبرت العنوان */
+}
+
+/* عناصر الإدخال */
+input, select, button {
+  width: 100%;
+  padding: 18px;              /* أكبر لللمس في الموبايل */
+  margin: 14px 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 18px;            /* كبرت الخط */
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 6px rgba(52, 152, 219, 0.6);
+}
+
+/* الأزرار */
+button {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 20px;            /* زر أكبر */
+  border: none;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #2980b9, #1c6691);
+  transform: translateY(-2px);
+}
+
+/* الرسائل */
+#message {
+  margin-top: 20px;
+  font-weight: bold;
+  color: #2c3e50;
+  font-size: 18px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    padding: 40px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: 100%;
+    padding: 35px;            /* أكبر في الموبايل */
+  }
+
+  input, select, button {
+    font-size: 18px;
+    padding: 20px;            /* أوسع */
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+
+
+/* زرار حول */
+.about-btn {
+  margin-top: 20px;
+  background: linear-gradient(135deg, #16a085, #138d75);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.about-btn:hover {
+  background: linear-gradient(135deg, #138d75, #0e6655);
+  transform: translateY(-2px);
+}
+
+/* قسم حول */
+.about {
+  margin-top: 20px;
+  text-align: center;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  display: none;   /* مخفي */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.about.show {
+  display: block; /* يظهر عند الضغط */
+}
+
+.about img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  border: 3px solid #3498db;
+}
+
+.about h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #2c3e50;
+}
+
+.about p {
+  font-size: 16px;
+  color: #555;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 20px #00ffcc; }
+  50% { text-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc, 0 0 45px #00ffcc; }
+  100% { text-shadow: 0 0 5px #00ffcc, 0 0 10px #00ffcc, 0 0 20px #00ffcc; }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+#message.success {
+  color: #00b894;
+  animation: glow 1.5s infinite alternate, jump 1s infinite;
+}
