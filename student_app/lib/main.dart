@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -10,12 +8,6 @@ import 'package:intl/intl.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/services.dart'; // ✅ للـ Clipboard
 import 'package:url_launcher/url_launcher.dart'; // ✅ للاتصال
-
-// ---------------- Background Handler ----------------
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  await Firebase.initializeApp();
-  print('Handling a background message: ${message.messageId}');
-}
 
 // ---------------- Config from Vercel ----------------
 class Config {
@@ -61,9 +53,6 @@ Future<void> main() async {
     url: config.supabaseUrl,
     anonKey: config.supabaseKey,
   );
-
-  await Firebase.initializeApp();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   runApp(MyApp(adminPass: config.adminPass));
 }
@@ -271,11 +260,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.initState();
     _loadDeviceId();
     _loadSavedData();
-
-    FirebaseMessaging.instance.requestPermission(alert: true, badge: true, sound: true);
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print('Foreground message: ${message.notification?.title}');
-    });
 
     Connectivity().onConnectivityChanged.listen((result) {
       setState(() {
