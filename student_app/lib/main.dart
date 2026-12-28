@@ -34,9 +34,9 @@ class Config {
   }
 }
 
-Future<Config?> fetchConfig() async {
+Future<Config> fetchConfig() async {
   try {
-    final url = Uri.parse('https://mohamed-hany-project.vercel.app/api/config'); // ضع رابط مشروعك
+    final url = Uri.parse('https://supa-student-pt3fgifyt-7amo7alawas-projects.vercel.app/api/config');
     final response = await http.get(url);
     if (response.statusCode == 200) {
       return Config.fromJson(jsonDecode(response.body));
@@ -44,7 +44,11 @@ Future<Config?> fetchConfig() async {
   } catch (e) {
     print('Error fetching config: $e');
   }
-  return null;
+  return Config(
+    supabaseUrl: 'https://xzwxaenpphubbiuzwixk.supabase.co',
+    supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6d3hhZW5wcGh1YmJpdXp3aXhrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0NzUwNTcsImV4cCI6MjExNDA1MTA1N30.AB3CC86S6p5J0GeJGhrY_mc009ztq78BaJ18KDp1PpQ',
+    adminPass: '7421',
+  );
 }
 
 // ---------------- Main ----------------
@@ -52,9 +56,6 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final config = await fetchConfig();
-  if (config == null) {
-    throw Exception("Failed to fetch configuration from server");
-  }
 
   await Supabase.initialize(
     url: config.supabaseUrl,
